@@ -6,7 +6,7 @@
 
 [Read the manuscript (PDF)](manuscript/Frobenius_Indices_through_q14.pdf) · [LaTeX source](manuscript/Frobenius_Indices_through_q14.tex) · [Verification guide](verification/README.md) · [Computational certificate](verification/certificate.json)
 
-For a unital inclusion of Frobenius algebras $Y \subseteq X$ in a complex fusion category with $X$ connected, the Frobenius–Perron index $\operatorname{FPdim}(X)/\operatorname{FPdim}(Y)$ is a totally positive cyclotomic integer. The paper compares these indices with those of irreducible finite-depth subfactors and proves agreement through $q_{14}=3+2\cos(\pi/7)$.
+For a unital inclusion of Frobenius algebras $Y \subseteq X$ in a complex fusion category with $X$ connected, the Frobenius–Perron index $\mathrm{FPdim}(X)/\mathrm{FPdim}(Y)$ is a totally positive cyclotomic integer. The paper compares these indices with those of irreducible finite-depth subfactors and proves agreement through $q_{14}=3+2\cos(\pi/7)$.
 
 ## Reproduce the finite computations
 
