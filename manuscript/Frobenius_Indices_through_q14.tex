@@ -22,6 +22,11 @@
 \newcommand{\spn}{\operatorname{span}}
 \newcommand{\add}{\operatorname{add}}
 \newcommand{\eps}{\varepsilon}
+% The supplementary files are pinned to the commit used for the computations.
+\newcommand{\githubroot}{https://github.com/sebastienpalcoux/Frobenius-Indices}
+\newcommand{\suppcommit}{9596b4821d5fb773b970203b796ce8776dff3470}
+\newcommand{\supplink}[2]{\href{\githubroot/blob/\suppcommit/verification/#1}{#2}}
+\newcommand{\suppfile}[1]{\supplink{#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
 \newcommand{\hex}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
@@ -344,6 +349,14 @@ nonsemisimple finite tensor category we realize every rational index greater
 than one with connected Frobenius algebras. The examples answer
 \cite[Speculation 13.22 and Question 9.20]{GP} in the negative.
 
+\para{Supplementary material}
+The \supplink{README.md}{verification guide} lists the programs used
+in the finite calculations. The \supplink{certificate.json}{computational
+certificate} records the root intervals in Proposition~\ref{prop:list}
+and the two trees in Lemma~\ref{lem:cubictrees}. Instructions for
+reproducing the calculations appear at the end of Appendix~\ref{sec:arithmetic}.
+
+\clearpage
 \section{Dimension quotients and induction}\label{sec:exact}
 \subsection{Exact denominators}
 We work over $\kk$ with tensor categories in the sense of \cite{EGNO}.
@@ -943,6 +956,11 @@ Conversely, each of them occurs.
 \end{equation}
 \end{proposition}
 
+The \supplink{certificate.json}{certificate} gives rational isolating
+intervals for all roots of the thirteen polynomials. The program
+\suppfile{check_certificate.py} checks these intervals and the order
+in \eqref{eq:order}.
+
 We will apply the proposition also to eigenvalues other than the
 Perron root. The distinction between a conjugate above four and
 the largest one matters here. For instance $3+2\cos(4\pi/13)>4$
@@ -1062,7 +1080,7 @@ Set $h=3$ for $3+\sqrt2$ and $h=2$ for $\gamma$. In both cases
 For $3+\sqrt2$ one has $3p_1+p_3=3p_4=\lambda$ by $Q(q)=0$.
 For $\gamma$ one has $3p_1+p_2>\lambda$ and $3p_3>\lambda$.
 These comparisons follow by substitution into~\eqref{eq:arm}, with
-rational bounds recorded in \texttt{check\_residues.py}.
+rational bounds recorded in \suppfile{check_residues.py}.
 
 If a cycle existed, the first vertex reached on a cycle would receive
 at least $p_h$ from the root direction and at least $r$ from each cycle
@@ -1468,6 +1486,8 @@ claims.
 
 \subsection{The spectral weights modulo seventeen}\label{sec:17}
 
+The program \suppfile{check_q9.py} verifies the graph inequalities
+of Section~\ref{sec:graph} and the residue calculations below.
 The following observation lets us compare residues even when the
 eigenvalues have different multiplicities. As usual, $\tau$ denotes
 the coefficient of the unit in the Grothendieck ring.
@@ -1615,14 +1635,14 @@ of $e$ has absolute value at most
 \]
 Testing \eqref{branchtest} on the $5^d$ vectors leaves only the
 all-minus-one vector, representing $1$. These inequalities are
-checked with rational bounds in \texttt{path\_residues.py}.
+checked with rational bounds in \suppfile{path_residues.py}.
 
 For $q=\alpha$, the ring of integers is $\ZZ[q]$ as proved at
 the start of Section~\ref{sec:cubicweights}. The bounds on the
 other two embeddings in \eqref{branchtest} are $2.18$ and $3.63$.
 Lagrange interpolation, as in Lemma~\ref{lem:cubictrees} below,
 bounds the coefficients in the basis $1,q,q^2$ by $18,23,7$,
-respectively. The test in \texttt{cubic\_graphs.py} leaves only
+respectively. The test in \suppfile{cubic_graphs.py} leaves only
 $e=1$, even without the bound on $h$.
 
 For $q=q_{14}$ put $t=q-3$. Its field is the maximal real subfield
@@ -1633,7 +1653,7 @@ $(4.80193,4.80194)$, $(3.44504,3.44505)$ and $(1.75302,1.75303)$.
 Applying the inverse embedding matrix to the bounds on $e$ in
 \eqref{branchtest} bounds all three coefficients strictly by two
 in absolute value. The same inequalities on the resulting $27$
-triples leave only $e=1$. The bounds and the test are reproduced in \texttt{local\_checks.py}.
+triples leave only $e=1$. The bounds and the test are reproduced in \suppfile{local_checks.py}.
 
 In every case $h=1$ gives an invertible $g\ne\one$ with $gm=v$
 and $ga=a$, since $gA=vm^*=g+a$. Let $S$ be the stabilizer of
@@ -1713,7 +1733,7 @@ any contribution below $r$ determines a bare arm.
 For clarity, all decimal inequalities used in the proof are strict
 rational bounds. They follow by interval substitution using the
 following brackets for $\lambda$, certified by polynomial signs.
-The script \texttt{local\_checks.py} verifies the comparisons.
+The script \suppfile{local_checks.py} verifies the comparisons.
 \[
 \begin{array}{c|ccccc}
  q&q_{10}&\alpha&q_{11}&q_{13}&q_{14}\\ \hline
@@ -1740,7 +1760,7 @@ extra direction by a leaf and solving along the path gives
 \]
 The inverse is nonnegative. The path with that leaf has norm
 less than $\lambda$, as is also seen by the positive elimination
-pivots in \texttt{local\_checks.py}. The bound still holds for a
+pivots in \suppfile{local_checks.py}. The bound still holds for a
 chord, since the extra neighbor contributes at least $p_1$. For a square the contribution
 from its two directions would now be $2\lambda/(q-2)$.
 But $\lambda-2\lambda/(q-2)$ is less than $p_3$ for $q<q_{14}$
@@ -2241,7 +2261,7 @@ modulo $\ell$, and $t$ is not a root. Neither is a root of any
 of the polynomials of the \emph{smaller} candidates in
 Proposition~\ref{prop:list}. Larger candidates cannot occur in the
 spectrum because all conjugates are bounded by $q$. These
-substitutions are checked in \texttt{path\_residues.py} and \texttt{local\_checks.py}.
+substitutions are checked in \suppfile{path_residues.py} and \suppfile{local_checks.py}.
 Thus exactly one conjugate of $q$ lies over $s$, and all other
 terms over $s,t$ are of the form $z=2+\xi+\xi^{-1}$ for a root
 of unity $\xi$, by Kronecker's theorem.
@@ -2546,7 +2566,7 @@ In both cases $(X,Y)=(1,0)$. Filled vertices in the diagrams are even.
 
 \begin{proof}
 We give the enumeration, including the tests for shared neighbors.
-The accompanying \texttt{cubic\_graphs.py} verifies it in exact
+The accompanying \suppfile{cubic_graphs.py} verifies it in exact
 arithmetic. Write $j$ for the parity of a vertex $v$. The weight
 equation in the normalization of Proposition~\ref{prop:cubicweights} is
 \begin{equation}\label{eq:cubicneighbors}
@@ -2671,8 +2691,11 @@ Neither tree in Lemma~\ref{lem:cubictrees} can be the rooted graph
 of a connected index.
 \end{proposition}
 \begin{proof}
-For the incidence matrices specified in Lemma~\ref{lem:cubictrees},
-the characteristic polynomials of $L=PP^t$ are
+The \supplink{certificate.json}{certificate} lists the odd neighborhoods
+and the eigenvectors used below. The independent checker
+\suppfile{check_certificate.py} reconstructs the Gram matrices
+from these neighborhoods. For the incidence matrices specified in
+Lemma~\ref{lem:cubictrees}, the characteristic polynomials of $L=PP^t$ are
 \[
 \begin{aligned}
  \Gamma_{11}:\quad &T^4(T-1)(T-2)(T-3)(T-4) F(T),\\
@@ -2861,7 +2884,7 @@ $S_{j+1}=(T-3)S_j-S_{j-1}$. For $m=2j$ or $2j+1$ respectively,
 \]
 This follows by substituting $T=3+2\cos\theta$ and using
 $S_j(T)=\sin((j+1)\theta)/\sin\theta$. The identities determine
-the polynomials recursively. The script \texttt{check\_scope.py}
+the polynomials recursively. The script \suppfile{check_scope.py}
 checks the table and the comparisons that follow.
 
 \para{Colliding residues at $n=18$}
@@ -5684,7 +5707,7 @@ factor, which is monotone there. Direct substitution gives
 $1000x^2+\max(0.6931k,0.6932k)<4480$ throughout each interval.
 The bounds on $\log 2$ follow from the first five terms of
 $2\sum_{j\ge0}3^{-2j-1}/(2j+1)$ and a geometric tail.
-The integer comparisons are reproduced by \texttt{trace\_bound.py}.
+The integer comparisons are reproduced by \suppfile{trace_bound.py}.
 
 If $P(\beta)\ne0$, its integral norm shows that the average
 logarithmic term is nonnegative. If $P(\beta)=0$, the first factor
@@ -5962,7 +5985,8 @@ coordinates satisfy
 \]
 Fourier inversion and $b_0=0$ give
 $b_i=p^{-1}\sum_{r=1}^{p-1}L_r(\zeta_p^{-ir}-1)$, whence
-$|b_i|<6$. In the cube $[-6,6]^d$ of these coordinates the scripts
+$|b_i|<6$. In the cube $[-6,6]^d$ of these coordinates,
+\suppfile{small_primes.py} and \suppfile{large_primes.py}
 approximate doubled cosines and sines to within $10^{-9}$, enlarging
 both ends of each interval by $12m\cdot10^{-9}$.
 The trigonometric bounds use Machin's formula for $\pi$, the
@@ -5984,8 +6008,8 @@ Increasing a single mean lower bound to $3/2$ in this test can
 similarly force the corresponding difference to be a root of unity.
 
 \para{The primes from 17 to 37}
-The calculation in \texttt{large\_primes.py}, using the common
-routines of \texttt{small\_primes.py}, gives
+The calculation in \suppfile{large_primes.py}, using the common
+routines of \suppfile{small_primes.py}, gives
 \[
 \begin{array}{c|rrrrrr}
  p&17&19&23&29&31&37\\ \hline
@@ -6021,7 +6045,7 @@ in dimension at least two.
  13&123&12&93&3&12&2&1
 \end{array}
 \]
-Here are details of the computation in \texttt{small\_primes.py}.
+Here are details of the computation in \suppfile{small_primes.py}.
 Besides the vertex test we use \eqref{eq:prime-pair-count} directly.
 If the difference of two labels of multiplicities $m_i,m_j$ is
 not a root of unity, the lower bound from unequal pairs increases
@@ -6031,7 +6055,7 @@ to be a root of unity. We discard a word whenever three real labels
 or four complex labels are forced to be mutually at distance one.
 For the vertex test we use weights in $\{1,2,3\}$ on at most
 three distances, supplemented by eight combinations listed
-in the script. We use the test both to discard words and to force
+in \suppfile{small_primes.py}. We use the test both to discard words and to force
 further differences to be roots of unity.
 
 \emph{Scalar words.}
@@ -6090,7 +6114,7 @@ Up to exchange of frequencies and conjugating either amplitude,
 one need only test $j=2,3$ for $p=11$ and $j=2,3,5$ for $p=13$.
 Round the arguments of $a,c$ to multiples of $2\pi/128$.
 The range increases by at most $8\pi/128<0.197$. For each $j$,
-the script checks on all $128^2$ grid pairs that whenever the rounded
+\suppfile{small_primes.py} checks on all $128^2$ grid pairs that whenever the rounded
 range is at most $4.999$, the distances from the first rounded
 point to the second and to its conjugate are both below $0.9$.
 Each distance changes by at most $2\pi/128<0.05$.
@@ -6144,7 +6168,7 @@ Changing the sign of $i$ while fixing $\zeta_{105}$ gives
 orthogonality. In view of Lemma~\ref{tracelemma}, the integer
 $24M$ is at most $107$.
 
-The calculation in \texttt{lattice.py} factors each Gram matrix
+The calculation in \suppfile{lattice.py} factors each Gram matrix
 as $L\operatorname{diag}(d_k)L^{\mathsf T}$ over $\QQ$ with $L$
 unit lower triangular. In descending order it takes all integers
 $x_k$ for which
@@ -6188,33 +6212,57 @@ For both cubics the discriminant is $13^2$. Signs at rational
 endpoints isolate the roots of the five polynomials in $(0,q_{14})$
 and give the order in \eqref{eq:order}. For example, one may separate
 the roots on a grid of step $1/100$ and bisect each interval sixteen
-times, as in \texttt{check\_interval.py}.
+times, as in \suppfile{check_interval.py}.
 \end{proof}
 
 \subsection*{Verification of the finite calculations}
-The accompanying programs use Python 3.10 or later with the standard
-library. Running \texttt{python3 verify\_all.py} with assertions enabled
-reproduces the finite tests. The files \texttt{trace\_bound.py},
-\texttt{small\_primes.py}, \texttt{large\_primes.py} and
-\texttt{lattice.py} implement the arithmetic appendix.
-The files \texttt{path\_residues.py} and \texttt{local\_checks.py}
-check the initial paths, residue comparisons and local inequalities.
-The file \texttt{cubic\_graphs.py} enumerates the cubic graphs
-using exact arithmetic in $\QQ(\alpha)$ and verifies their eigenvectors.
-Neither a rank cutoff nor a conjectural bound on the conductor is
-used.
-The checks for $q_9$ are in \texttt{check\_q9.py}.
-Additional graph, group and residue checks in
-Sections~\ref{root} and~\ref{gap} are in \texttt{check\_residues.py}.
-The rank-six associativity and character calculations are verified by
-\texttt{check\_rank\_six.py}.
-The file \texttt{check\_center.py} checks the matrices, orbit sums and
-field norms of Section~\ref{sec:center}. It also recovers the multiset
-of central columns by a separate finite enumeration. The proof of
-Theorem~\ref{thm:braid} uses no enumeration of column multisets.
+The supplementary files are available at
+\begin{center}
+\href{\githubroot}{\texttt{github.com/sebastienpalcoux/Frobenius-Indices}}.
+\end{center}
+The links below point to the version used in this paper. From the
+\texttt{verification} directory, run
+\supplink{verify_all.py}{\texttt{python3 verify\_all.py}} with assertions
+enabled. The programs use only the standard library of Python~3.10 or
+later. The \supplink{README.md}{verification guide} describes the
+individual tests, and \suppfile{verification.txt} records their output.
 
-The two counts in Propositions~\ref{prop:ranks} and~\ref{prop:count}
-are checked for $1\le n\le20$ by \texttt{verify\_two\_counts.py}.
+\para{Arithmetic}
+The program \suppfile{check_interval.py} isolates the roots in
+Proposition~\ref{prop:list}. The programs \suppfile{trace_bound.py},
+\suppfile{small_primes.py}, \suppfile{large_primes.py} and
+\suppfile{lattice.py} implement the finite tests in this appendix.
+The proof derives the conductor bound used in the enumeration.
+
+\para{Rooted graphs and spectral weights}
+The files \suppfile{check_residues.py} and \suppfile{check_q9.py}
+verify the graph and residue calculations through $q_9$.
+The programs \suppfile{path_residues.py} and \suppfile{local_checks.py}
+check the initial paths, local inequalities and residue comparisons
+for the five candidates in \eqref{eq:remaining}. The program
+\suppfile{cubic_graphs.py} enumerates the two trees in
+Lemma~\ref{lem:cubictrees} over $\QQ(\alpha)$ without a rank cutoff.
+For Proposition~\ref{prop:next}, \suppfile{check_scope.py} checks the
+residues and order computations.
+
+\para{Computational certificate}
+The file \suppfile{certificate.json} contains rational intervals for
+the roots of the thirteen candidate polynomials, the incidence data
+for both trees, their Gram characteristic polynomials and selected
+eigenvectors. The program \suppfile{check_certificate.py} verifies
+these finite data independently of the search programs. Exhaustiveness
+follows from the arguments of Section~\ref{gap} and this appendix
+together with the enumerations above.
+
+\para{The rank-six ring and its powers}
+The program \suppfile{check_rank_six.py} verifies the associativity
+and character calculations in Section~\ref{sec:schop}.
+The file \suppfile{check_center.py} checks the matrices, orbit sums
+and field norms of Section~\ref{sec:center}. It also recovers the
+multiset of central columns by a separate finite enumeration.
+The proof of Theorem~\ref{thm:braid} uses no such enumeration.
+The program \suppfile{verify_two_counts.py} checks the formulas
+of Propositions~\ref{prop:ranks} and~\ref{prop:count} for $1\le n\le20$.
 The proofs for general $n$ are independent of these checks.
 
 \section*{Acknowledgments}
