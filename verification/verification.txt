@@ -1,0 +1,123 @@
+check_interval
+7 (Fraction(5566601, 1310720), Fraction(13916503, 3276800))
+H13 (Fraction(2819867, 655360), Fraction(28198671, 6553600))
+EH (Fraction(7171609, 1638400), Fraction(28686437, 6553600))
+8 (Fraction(2892899, 655360), Fraction(28928991, 6553600))
+9 (Fraction(29701497, 6553600), Fraction(14850749, 3276800))
+H17 (Fraction(467103, 102400), Fraction(29894593, 6553600))
+10 (Fraction(30264747, 6553600), Fraction(7566187, 1638400))
+alpha (Fraction(6096281, 1310720), Fraction(15240703, 3276800))
+11 (Fraction(15343639, 3276800), Fraction(30687279, 6553600))
+12 (Fraction(242281, 51200), Fraction(31011969, 6553600))
+13 (Fraction(31266649, 6553600), Fraction(625333, 131072))
+H21 (Fraction(3925023, 819200), Fraction(6280037, 1310720))
+14 (Fraction(31469979, 6553600), Fraction(1573499, 327680))
+check_scope
+15 61 61 14 22 31 2
+16 47 47 6 7 23 3
+17 1597 1597 325 600 94 3
+19 4181 37 11 7 9 2
+20 41 41 21 18 21 4
+21 421 421 50 148 422 3
+22 199 199 79 91 50 9
+23 28657 28657 325 12127 28656 5
+The two residue comparisons for n=18 are verified.
+trace_bound
+Verified both endpoints and all nine critical points.
+small_primes
+11 164 {'scalar': 6, 'one': 3, 'two': 18, 'excluded': 134, 'repeated': 2, 'imaginary': 1} [('00001', -1), ('00001', 1), ('01111', -1)]
+13 123 {'scalar': 12, 'one': 3, 'excluded': 93, 'two': 12, 'repeated': 2, 'imaginary': 1} [('000001', -1), ('000001', 1), ('000101', -1), ('010011', -1), ('011101', -1), ('011111', -1)]
+large_primes
+17 22 62 ['11111123', '1111112A', '111111A2', '111111AB']
+19 18 68 ['111111123', '11111112A', '1111111A2', '1111111AB']
+23 10 70 ['11111111123']
+29 14 47 []
+31 14 49 []
+37 18 52 []
+lattice
+Block sizes: 12177 13641
+Galois orbits: 1459
+Total: 41489 rejected: 41268 retained: 221
+Verified by the real trace pairing: C_j for 0 <= j <= 210
+and exactly 1+C_j for j = 30, 35, 42, 60, 90, 120, 126, 150, 175, 180.
+path_residues
+11 3125 [(-1, -1, -1, -1, -1)]
+13 15625 [(-1, -1, -1, -1, -1, -1)]
+norm prime and residues 11 7 8 12 5
+norm prime and residues 89 50 79 9 2
+norm prime and residues 233 50 8 116 3
+local_checks
+10 verified local comparisons
+alpha verified local comparisons
+11 verified local comparisons
+13 verified local comparisons
+14 verified local comparisons
+Initial path at 14: [(1, 0, 0)]
+Residue test at 14 verified
+cubic_graphs
+Weights (1, 0) calls by depth {4: 1, 5: 2, 6: 2, 7: 1, 8: 1, 9: 1, 10: 1, 11: 2, 12: 3, 13: 2} trees 2
+Weights (1, 1) calls by depth {4: 1, 5: 1, 6: 1, 7: 3, 8: 2} trees 0
+Pairs [(1, 0), (1, 1)]
+Edges [[(0, 1)], [(), (0,)], [(0,)], [(0,)], [(0, 1)], [(), (0,)], [(0, 1)], [(0,), (1,)], [(0,), (1,)]]
+Edges [[(0, 1)], [(), (0,)], [(0,)], [(0,)], [(0, 1)], [(), (0,)], [(0, 1)], [(), (0, 1)]]
+global FP dimension in basis 1, a, a^2 (70, -125, 50)
+All checks passed.
+check_residues
+Prime, x, residues of Q, G, H, E, D4, reduced order
+   7  -1  (0, 1, 2, 4)   5   8
+   7   5  (2, 0, 3, 5)   4   8
+  13  11  (10, 0, 4, 12)  11  12
+  13   6  (7, 3, 9, 12)   6  12
+Q weight bound: sqrt(q/q_bar) < 7/4.
+Q path inequalities verified.
+G path inequalities verified.
+A5: multiplicities 1 and 2, f_2/2 = 3/2, w^2 = 1, z*chi(bb*) = 4.
+S3: multiplicity 1 on each side, f_4/4 = 3/2, w^2 = 4, w/4 = 1/2.
+All checks passed.
+check_q9
+Initial weights verified.
+Cycle, branch and Gram comparisons verified.
+Residues modulo 17 verified.
+check_rank_six
+All seven associativity equations force the stated signs.
+Character, trace, projection, and sine identities verified.
+check_center
+Character action, unit columns and residual Gram matrix verified.
+Positive orbit contributions and cubic norms verified.
+Additional admissible orbits: 39.
+Gram equation: 64
+Small squares: 22
+All squares: 22
+Mixed products: 7
+Disjoint supports: 1
+The unique multiset consists of the 36 ordered products.
+verify_two_counts
+ n    module classes       distinct indices
+ 1                    1            4
+ 2                    2           14
+ 3                    6           33
+     n=3 ranks with multiplicities: {6: 2, 36: 3, 216: 1}
+     n=3 layer sizes: [4, 10, 19]
+ 4                   24           64
+ 5                  120          110
+ 6                  720          174
+ 7                 5040          259
+ 8                40320          368
+ 9               362880          504
+10              3628800          670
+11             39916800          869
+12            479001600         1104
+13           6227020800         1378
+14          87178291200         1694
+15        1307674368000         2055
+16       20922789888000         2464
+17      355687428096000         2924
+18     6402373705728000         3438
+19   121645100408832000         4009
+20  2432902008176640000         4640
+All checks passed for n = 1,...,20.
+check_certificate
+Certified root intervals and order for all 13 candidate polynomials.
+Certified the tree, Gram polynomial and specified eigenvectors for Gamma_11.
+Certified the tree, Gram polynomial and specified eigenvectors for Gamma_9.
+All verification programs completed.
